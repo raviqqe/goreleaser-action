@@ -18,9 +18,9 @@ runs:
   using: composite
   steps:
     - run: git config user.name 'GitHub Action'
-      shell: bash
+      shell: sh
     - run: git config user.email 'action@github.com'
-      shell: bash
+      shell: sh
     - id: check
       run: >
         echo dry_run=$(
@@ -29,9 +29,9 @@ runs:
           echo true
         )
         >> ${{ github.output }}
-      shell: bash
+      shell: sh
     - run: git tag ${{ inputs.version }} && git push --tags
-      shell: bash
+      shell: sh
       if: ${{ !steps.check.outputs.dry_run }}
     - uses: goreleaser/goreleaser-action@v7.3.0
       with:
