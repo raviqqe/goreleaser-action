@@ -22,7 +22,7 @@ jobs:
           version: "v42.0.0\nx"
           snapshot: true
         continue-on-error: true
-      - run: test ${{ steps.multiline_version.outcome }} = failure
+      - run: test ${{ steps.multiline_version.outcome }} = failure && test -z "$(git tag)"
       - uses: $/.
         with:
           version: v42.0.0
