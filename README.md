@@ -15,7 +15,7 @@ jobs:
         with:
           fetch-depth: 0
       - id: version
-        run: echo version=$SOME_VERSION > ${{ github.output }}
+        run: echo version=v$SOME_VERSION > ${{ github.output }}
       - uses: raviqqe/goreleaser-action@v1
         with:
           version: ${{ steps.version.outputs.version }}

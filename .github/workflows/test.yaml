@@ -16,6 +16,13 @@ jobs:
           snapshot: true
         continue-on-error: true
       - run: test ${{ steps.invalid_version.outcome }} = failure
+      - id: multiline_version
+        uses: $/.
+        with:
+          version: "v42.0.0\nx"
+          snapshot: true
+        continue-on-error: true
+      - run: test ${{ steps.multiline_version.outcome }} = failure
       - uses: $/.
         with:
           version: v42.0.0
