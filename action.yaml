@@ -5,7 +5,7 @@ branding:
   color: green
 inputs:
   version:
-    description: A version used as a Git tag.
+    description: A version in the form of `vX.Y.Z` used as a Git tag.
     required: true
   path:
     description: A path to a package.
@@ -17,6 +17,12 @@ outputs: {}
 runs:
   using: composite
   steps:
+    - run: >
+        echo "$VERSION" | grep -qE '^v[0-9]+\.[0-9]+\.[0-9]+$' ||
+        { echo "Version '$VERSION' is not in the form of vX.Y.Z." >&2; exit 1; }
+      shell: sh
+      env:
+        VERSION: ${{ inputs.version }}
     - run: git config user.name 'GitHub Action'
       shell: sh
     - run: git config user.email 'action@github.com'
